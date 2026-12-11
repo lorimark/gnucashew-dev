@@ -82,7 +82,7 @@ class SummaryWidget
         ** \brief ctor
         **
         ** The splits are manipulated by month, since the
-        **  summary report shows all of the split values 
+        **  summary report shows all of the split values
         **  for that selected month.
         **
         */
@@ -139,7 +139,6 @@ class SummaryWidget
     int                       m_month      = -1      ;
     int                       m_year       = -1      ;
     bool                      m_showDetail = false   ;
-    Wt::WText               * m_test       = nullptr ;
     Wt::WText               * m_title      = nullptr ;
     Wt::WTable              * m_table      = nullptr ;
     Wt::Signal< std::string > m_clicked              ;

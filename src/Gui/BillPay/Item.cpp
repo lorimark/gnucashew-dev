@@ -12,6 +12,7 @@
 **
 */
 #define FN_ACCOUNTGUID "accountGuid"
+#define FN_PAYFROMGUID "payFromGuid"
 #define FN_DUEDAY      "dueDay"
 #define FN_MINIMUM     "minimum"
 #define FN_BUDGET      "budget"
@@ -26,6 +27,7 @@
 #define FN_AUTOPAY     "autoPay"
 #define FN_PAYNOW      "payNow"
 #define FN_LAST4       "last4"
+#define FN_PAYFROM     "payFrom"
 #define FN_NOTE        "note"
 #define FN_CB          "cb"
 
@@ -74,14 +76,8 @@ auto
 GCW::Gui::BillPay::Item::
 payFromGuid () const-> std::string
 {
-  std::string retVal;
-
-  /*
-  ** this should find the previous bill-pay and collect
-  **  all the other GUID used in the event
-  */
-
-  return retVal;
+  return
+    m_varItem-> getVarString( FN_PAYFROMGUID );
 
 } // endpayFromGuid () const-> std::string
 
@@ -223,6 +219,15 @@ last4 () const-> std::string
 
 auto
 GCW::Gui::BillPay::Item::
+payFrom () const-> std::string
+{
+  return
+    m_varItem-> getVarString( FN_PAYFROM );
+
+} // endpayFrom () const-> std::string
+
+auto
+GCW::Gui::BillPay::Item::
 note () const-> std::string
 {
   return
@@ -263,6 +268,14 @@ GCW::Gui::BillPay::Item::
 set_accountGuid ( const Wt::WString & _value )-> void
 {
   setVar( FN_ACCOUNTGUID, _value );
+
+} // endset_accountGuid ( const Wt::WString & _value )-> void
+
+auto
+GCW::Gui::BillPay::Item::
+set_payFromGuid ( const Wt::WString & _value )-> void
+{
+  setVar( FN_PAYFROMGUID, _value );
 
 } // endset_accountGuid ( const Wt::WString & _value )-> void
 
@@ -377,6 +390,14 @@ set_last4 ( const Wt::WString & _value )-> void
   setVar( FN_LAST4, _value );
 
 } // endset_last4 ( const Wt::WString & _value )-> void
+
+auto
+GCW::Gui::BillPay::Item::
+set_payFrom ( const Wt::WString & _value )-> void
+{
+  setVar( FN_PAYFROM, _value );
+
+} // endset_payFrom ( const Wt::WString & _value )-> void
 
 auto
 GCW::Gui::BillPay::Item::

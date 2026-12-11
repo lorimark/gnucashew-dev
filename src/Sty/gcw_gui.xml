@@ -120,7 +120,7 @@
     ]]>
   </message>
 
-  <message id="gcw_gui.billpay.editwidget.form.main">
+  <message id="gcw_gui.billPay.editwidget.form.main">
     <div style="width:100%">
       ${save} ${cancel} ${delete} ${process}
     </div>
@@ -142,7 +142,7 @@
     </div>
   </message>
 
-  <message id="gcw_gui.billpayeditor.form.tab1">
+  <message id="gcw_gui.billPay.editor.form.tab1">
     <table width="100%" border="1">
       <tr>
         <td>
@@ -157,6 +157,14 @@
                 </table>
               </td>
             </tr>
+            <tr>
+              <td colspan="6">
+                <table>
+                  <tr><td> pay from:  </td></tr>
+                  <tr><td> ${payFrom} </td></tr>
+                </table>
+              </td>
+            </tr>
           </table>
         </td>
         <td rowspan="4">
@@ -168,11 +176,11 @@
     </table>
   </message>
 
-  <message id="gcw_gui.billpayeditor.form.tab2">
+  <message id="gcw_gui.billPay.editor.form.tab2">
     ${accountRegister}
   </message>
 
-  <message id="gcw_gui.billpay.paymentwidget.form.main">
+  <message id="gcw_gui.billPay.paymentwidget.form.main">
     <div class="billpayment">
       ${table}
       ${confirm}

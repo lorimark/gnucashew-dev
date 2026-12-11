@@ -374,8 +374,15 @@ Splits( int _month, int _year )
     */
     for( auto split : GCW::Dbo::Splits::byTransaction( txItem-> guid() ) )
     {
-      /*
+      /*!
       ** We want the pay-from account.
+      **
+      ** \todo this is a sloppy/unreliable way to determine the
+      **  'pay-from' account.  Especially when a 'payment' is
+      **  comprised of multiple splits (like for mortgage payments
+      **  that include interest separated...) so a better method
+      **  needs to be imposed here.
+      **
       */
       if( split-> value() < 0 )
       {

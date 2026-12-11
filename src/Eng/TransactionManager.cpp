@@ -79,9 +79,9 @@ newTransaction( const std::string & _accountGuid1, const std::string & _accountG
   **  the sql file in gnucash native causes the gnucash to take a very long
   **  time to load.  This only happens once, and upon examining the database
   **  afterwords, all the splits have the same .value. set to .quantity.  So,
-  **  some sort of massive update is happening there on file-open.  Therefore,
-  **  we will set .quantity. along with .value.  Doing so seems to mitigate
-  **  the long/slow load time.
+  **  some sort of massive update is happening within 'gnucash' native there
+  **  on file-open.  Therefore, we will set .quantity. along with .value.
+  **  Doing so seems to mitigate the long/slow load time.
   **
   */
 

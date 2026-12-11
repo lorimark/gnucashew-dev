@@ -93,12 +93,12 @@ class EditWidget
     Wt::WCheckBox                     * m_autoPay   = nullptr ;
     Wt::WCheckBox                     * m_payNow    = nullptr ;
     Wt::WTextArea                     * m_note      = nullptr ;
-//    Wt::WTextEdit                     * m_note      = nullptr ;
     Wt::WLineEdit                     * m_last4     = nullptr ;
+    GCW::Gui::AccountComboBox         * m_payFrom   = nullptr ;
     Wt::WLabel                        * m_label     = nullptr ;
     Wt::WImage                        * m_image     = nullptr ;
     Wt::WTabWidget                    * m_tabWidget = nullptr ;
-    std::vector< Wt::WCheckBox* >       m_cbx;
+    std::vector< Wt::WCheckBox* >       m_cbx                 ;
 
 }; // endclass EditWidget
 

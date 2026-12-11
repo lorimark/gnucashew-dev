@@ -16,8 +16,6 @@ PaymentWidget( const std::string & _bpGuid )
 {
   addStyleClass( "PaymentWidget" );
 
-  std::cout << __FILE__ << ":" << __LINE__ << " PaymentWidget(" + m_bpGuid + ")" << std::endl;
-
   /*
   ** use a layout.
   */
@@ -47,6 +45,8 @@ PaymentWidget( const std::string & _bpGuid )
   m_recon  = table()-> elementAt( 0, 4 )-> addNew< Wt::WLineEdit                   >( );
 //  m_debit  = table()-> elementAt( 0, 5 )-> addNew< Wt::WLineEdit                   >( );
   m_credit = table()-> elementAt( 0, 6 )-> addNew< Wt::WLineEdit                   >( );
+
+  m_confirm = templtMain-> bindNew< Wt::WTextArea >( "confirm" );
 
 #ifdef INCLUDE_TABLE_WITH_MULTIPLE_INPUT_ROWS
   /*
@@ -109,6 +109,9 @@ PaymentWidget( const std::string & _bpGuid )
 //  m_debit  -> addStyleClass( "debit"  );
   m_credit -> addStyleClass( "credit" );
 
+  /*
+  ** apply placeholders
+  */
   m_date   -> setPlaceholderText( TR("gcw.billPay.pht.date"  ) );
   m_num    -> setPlaceholderText( TR("gcw.billPay.pht.num"   ) );
   m_desc   -> setPlaceholderText( TR("gcw.billPay.pht.desc"  ) );
@@ -116,14 +119,15 @@ PaymentWidget( const std::string & _bpGuid )
   m_recon  -> setPlaceholderText( TR("gcw.billPay.pht.recon" ) );
 //  m_debit  -> setPlaceholderText( TR("gcw.billPay.pht.debit" ) );
   m_credit -> setPlaceholderText( TR("gcw.billPay.pht.credit") );
+  m_confirm-> setPlaceholderText( TR("gcw.billPay.pht.confirm") );
 
+  /*
+  ** apply tooltips
+  */
 //  m_trans1    -> setToolTip( TR("gcw.billPay.toolTip.trans"       ) );
 //  m_date1     -> setToolTip( TR("gcw.billPay.toolTip.date"        ) );
 //  m_memo1     -> setToolTip( TR("gcw.billPay.toolTip.memo"        ) );
 //  m_confirm   -> setToolTip( TR("gcw.billPay.toolTip.confirm"     ) );
-
-  m_confirm = templtMain-> bindNew< Wt::WTextArea >( "confirm" );
-  m_confirm-> setPlaceholderText( TR("gcw.billPay.pht.confirm") );
 
   /*
   ** get all the data loaded
@@ -203,19 +207,36 @@ loadData()-> void
   if( m_bpGuid == "" )
     return;
 
+  /*
+  ** grab the bill pay item
+  */
   auto bpItem = GCW::Gui::BillPay::bpItem( bpGuid() );
 
+  /*
+  ** build a description;
+  **    "nickname (last4)"
+  */
   auto desc = bpItem.nickname();
   if( bpItem.last4() != "" )
     desc += " (" + bpItem.last4() + ")";
 
+  /*
+  ** default some things
+  */
   m_date  -> setValueText( GCW::Core::currentDateTimeDisplayString() );
   m_num   -> setValueText( "bp" );
   m_desc  -> setValueText( desc );
   m_recon -> setValueText( "n" );
 
-  if( auto splitItem = lastSplit() )
-    m_acct-> setValueText( GCW::Dbo::Accounts::fullName( splitItem-> account_guid() ) );
+  /*!
+  ** set the 'pay from account' to the proper value
+  **
+  ** \todo set billPay to remember the account used to pay the bill
+  **
+  */
+//  if( auto splitItem = lastSplit() )
+//    m_acct-> setValueText( GCW::Dbo::Accounts::fullName( splitItem-> account_guid() ) );
+  m_acct-> setValueText( GCW::Dbo::Accounts::fullName( bpItem.payFromGuid() ) );
 
 } // endloadData()-> void
 
@@ -223,12 +244,17 @@ auto
 GCW::Gui::BillPay::PaymentWidget::
 saveData()-> bool
 {
+  auto _showMessage = []( const char * _message )
+  {
+    Wt::WMessageBox::show( TR("gcw.billPay.lbl.billPay"), TR(_message), Wt::StandardButton::Ok );
+  };
+
   /*
   ** make sure the account is assigned
   */
   if( m_acct-> valueText() == "" )
   {
-    Wt::WMessageBox::show( TR("gcw.billPay.lbl.billPay"), TR("gcw.billPay.save.needaccount"), Wt::StandardButton::Ok );
+    _showMessage( "gcw.billPay.save.needaccount" );
     return false;
   }
 
@@ -237,7 +263,7 @@ saveData()-> bool
   */
   if( value() < 1 )
   {
-    Wt::WMessageBox::show( TR("gcw.billPay.lbl.billPay"), TR("gcw.billPay.save.needpositive"), Wt::StandardButton::Ok );
+    _showMessage( "gcw.billPay.save.needpositive" );
     return false;
   }
 
@@ -276,39 +302,72 @@ saveData()-> bool
   */
   {
     GCW::Eng::Transaction::Manager transMan;
-    transMan.newTransaction( bpItem.accountGuid(), acctItem-> guid(), m_date-> date(), value(), m_desc-> valueText().toUTF8() );
+    transMan.newTransaction
+    (
+     bpItem.accountGuid(),
+     acctItem-> guid(),
+     m_date-> date(),
+     value(),
+     m_desc-> valueText().toUTF8()
+    );
     transMan.setValue      ( acctItem-> guid()   , -value()                         );
     transMan.setNotes      ( bpItem.accountGuid(), m_confirm-> valueText().toUTF8() ); /// \todo insure gnucash can tolerate crlf in the middle of the memo field
     transMan.setNum        ( m_num-> valueText().toUTF8()                           );
+
+    /*
+    ** update the bpItem to carry the last account guid used to pay this
+    **  bill, so when we pay it next time, we can recall the last account
+    **  used
+    */
+    bpItem.set_payFromGuid( acctItem-> guid() );
+
   }
 
-  std::string logMessage;
-  logMessage += GCW::Core::currentDateTimeStorageString();
-  logMessage += "\tpayment";
-  logMessage += "\t" + GCW::Dbo::Accounts::fullName( bpItem.accountGuid() );
-  logMessage += "\t" + GCW::Dbo::Accounts::fullName( acctItem-> guid()    );
-  logMessage += "\t" + GCW::Core::dateStorageString( m_date-> date()      );
-  logMessage += "\t" + toString( value() );
-  logMessage += "\t" + toOneLineString( m_confirm-> valueText().toUTF8() );
-
   {
+    /*
+    ** write a line out to the log file in csv format
+    **  to maintain a record of the activity.  Note, this
+    **  is simply a write-only message, duplicates are not
+    **  handled.  It's just a simple log output
+    **
+    ** Filename: "logs/2026-04-20-billPay.tsv"
+    */
     auto fileName =
       Wt::WString("logs/{1}-billPay.tsv")
       .arg( Wt::WDate::currentDate().toString("yyyy-MM-dd") )
       .toUTF8()
       ;
 
+    /*
+    ** remember
+    */
     bool hasHeader = std::filesystem::exists( fileName );
 
+    /*
+    ** open the file
+    */
     std::ofstream file( fileName, std::ios_base::out | std::ios_base::app );
 
+    /*
+    ** header only if it's not there already
+    */
     if( !hasHeader )
       file << "dateTime\taction\ttoAccount\tfromAccount\tpaymentDate\tpaymentAmount\tconfirmation" << std::endl;
 
+    /*
+    ** write the csv line
+    */
+    std::string logMessage;
+    logMessage += GCW::Core::currentDateTimeStorageString();
+    logMessage += "\tpayment";
+    logMessage += "\t" + GCW::Dbo::Accounts::fullName( bpItem.accountGuid() );
+    logMessage += "\t" + GCW::Dbo::Accounts::fullName( acctItem-> guid()    );
+    logMessage += "\t" + GCW::Core::dateStorageString( m_date-> date()      );
+    logMessage += "\t" + toString( value() );
+    logMessage += "\t" + toOneLineString( m_confirm-> valueText().toUTF8() );
     file << logMessage << std::endl;
 
-    std::cout << __FILE__ << ":" << __LINE__ << " " << fileName << ":\t" << logMessage << std::endl;
-
+//    std::cout << __FILE__ << ":" << __LINE__ << " " << fileName << ":\t" << logMessage << std::endl;
   }
 
   /*
@@ -327,18 +386,36 @@ paymentDate() const-> std::string
 } // endpaymentDate() const-> std::string
 
 
+/* * * * * * * * * * * * * * * * * * */
+
+
 GCW::Gui::BillPay::PaymentWidgetDialog::
 PaymentWidgetDialog( const std::string & _bpGuid )
 {
+  /*
+  ** add style - helps to identify the dom element in the browser
+  */
   addStyleClass( "PaymentWidgetDialog" );
 
+  /*
+  ** apply properties
+  */
   rejectWhenEscapePressed( true );
   setClosable( true );
 
+  /*
+  ** title
+  */
   setWindowTitle( TR( "gcw.billPay.dialog.title" ) );
 
+  /*
+  ** body
+  */
   m_editWidget = contents()-> addNew< PaymentWidget >( _bpGuid );
 
+  /*
+  ** control
+  */
   auto pbSave   = titleBar()-> addNew< Wt::WPushButton >( TR( "gcw.billPay.lbl.save"   ) );
   auto pbCancel = titleBar()-> addNew< Wt::WPushButton >( TR( "gcw.billPay.lbl.cancel" ) );
 

@@ -29,7 +29,7 @@ EditWidget( const std::string & _bpGuid )
     lw->
     addWidget
     (
-     std::make_unique< Wt::WTemplate >( TR("gcw_gui.billpay.editwidget.form.main") )
+     std::make_unique< Wt::WTemplate >( TR("gcw_gui.billPay.editwidget.form.main") )
     );
 
   /*
@@ -97,7 +97,7 @@ EditWidget( const std::string & _bpGuid )
   */
   Wt::WTemplate * templtPayment;
   {
-    auto u_ = std::make_unique< Wt::WTemplate >( TR( "gcw_gui.billpayeditor.form.tab1" ) );
+    auto u_ = std::make_unique< Wt::WTemplate >( TR( "gcw_gui.billPay.editor.form.tab1" ) );
     templtPayment = u_.get();
     m_tabWidget-> addTab( std::move( u_ ), TR("gcw.billPay.tabName.payment")  );
 
@@ -130,6 +130,8 @@ EditWidget( const std::string & _bpGuid )
     m_label = templtPayment-> bindNew< Wt::WLabel    >( "image", "image" );
     m_label-> setMinimumSize( "160px", "160px" );
     m_label-> resize( "160px", "160px" );
+
+    m_payFrom = templtPayment-> bindNew< GCW::Gui::AccountComboBox >( "payFrom" );
 
     m_note-> setRows( 10 );
 //    m_note-> resize( Wt::WLength::Auto, Wt::WLength( 200 ) );
@@ -228,6 +230,7 @@ loadData()-> void
   m_autoPay   -> setValueText( bpItem.autoPay   () );
   m_payNow    -> setValueText( bpItem.payNow    () );
   m_last4     -> setValueText( bpItem.last4     () );
+  m_payFrom   -> setValueText( bpItem.payFrom   () );
   m_note      -> setValueText( bpItem.note      () );
 
   int i = 1;
@@ -333,6 +336,7 @@ saveData()-> void
   bpItem.set_autoPay     ( m_autoPay   -> valueText()         );
   bpItem.set_payNow      ( m_payNow    -> valueText()         );
   bpItem.set_last4       ( m_last4     -> valueText()         );
+  bpItem.set_payFrom     ( m_payFrom   -> valueText()         );
   bpItem.set_note        ( m_note      -> valueText()         );
 
   int i = 1;
