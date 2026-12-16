@@ -215,23 +215,23 @@ loadData()-> void
   ** populate the form
   */
   Wt::Dbo::Transaction t( GCW::app()-> gnucashew_session() );
-  m_account   -> setValueText( fullName            );
-  m_dueDay    -> setValueText( bpItem.dueDay    () );
-  m_minimum   -> setValueText( bpItem.minimum   () );
-  m_budget    -> setValueText( bpItem.budget    () );
-  m_nickname  -> setValueText( bpItem.nickname  () );
-  m_group     -> setValueText( bpItem.group     () );
-  m_limit     -> setValueText( bpItem.limit     () );
-  m_actual    -> setValueText( bpItem.actual    () );
-  m_url       -> setValueText( bpItem.url       () );
-  m_ap        -> setValueText( bpItem.ap        () );
-  m_isActive  -> setValueText( bpItem.isActive  () );
-  m_isVisible -> setValueText( bpItem.isVisible () );
-  m_autoPay   -> setValueText( bpItem.autoPay   () );
-  m_payNow    -> setValueText( bpItem.payNow    () );
-  m_last4     -> setValueText( bpItem.last4     () );
-  m_payFrom   -> setValueText( bpItem.payFrom   () );
-  m_note      -> setValueText( bpItem.note      () );
+  m_account   -> setValueText( fullName              );
+  m_dueDay    -> setValueText( bpItem.dueDay      () );
+  m_minimum   -> setValueText( bpItem.minimum     () );
+  m_budget    -> setValueText( bpItem.budget      () );
+  m_nickname  -> setValueText( bpItem.nickname    () );
+  m_group     -> setValueText( bpItem.group       () );
+  m_limit     -> setValueText( bpItem.limit       () );
+  m_actual    -> setValueText( bpItem.actual      () );
+  m_url       -> setValueText( bpItem.url         () );
+  m_ap        -> setValueText( bpItem.ap          () );
+  m_isActive  -> setValueText( bpItem.isActive    () );
+  m_isVisible -> setValueText( bpItem.isVisible   () );
+  m_autoPay   -> setValueText( bpItem.autoPay     () );
+  m_payNow    -> setValueText( bpItem.payNow      () );
+  m_last4     -> setValueText( bpItem.last4       () );
+  m_payFrom   -> setValueGuid( bpItem.payFromGuid () );
+  m_note      -> setValueText( bpItem.note        () );
 
   int i = 1;
   for( auto cb : m_cbx )
@@ -336,7 +336,7 @@ saveData()-> void
   bpItem.set_autoPay     ( m_autoPay   -> valueText()         );
   bpItem.set_payNow      ( m_payNow    -> valueText()         );
   bpItem.set_last4       ( m_last4     -> valueText()         );
-  bpItem.set_payFrom     ( m_payFrom   -> valueText()         );
+  bpItem.set_payFromGuid ( m_payFrom   -> valueGuid()         );
   bpItem.set_note        ( m_note      -> valueText()         );
 
   int i = 1;

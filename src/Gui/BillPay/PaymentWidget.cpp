@@ -27,7 +27,7 @@ PaymentWidget( const std::string & _bpGuid )
   */
   auto templtMain =
     lw->
-      addWidget( std::make_unique< Wt::WTemplate >( TR("gcw_gui.billpay.paymentwidget.form.main") ) );
+      addWidget( std::make_unique< Wt::WTemplate >( TR("gcw_gui.billPay.paymentWidget.form.main") ) );
 
   /*
   ** insert the table
@@ -237,6 +237,7 @@ loadData()-> void
 //  if( auto splitItem = lastSplit() )
 //    m_acct-> setValueText( GCW::Dbo::Accounts::fullName( splitItem-> account_guid() ) );
   m_acct-> setValueText( GCW::Dbo::Accounts::fullName( bpItem.payFromGuid() ) );
+  m_acct-> setToolTip  ( GCW::Dbo::Accounts::fullName( bpItem.payFromGuid() ) );
 
 } // endloadData()-> void
 
@@ -318,6 +319,11 @@ saveData()-> bool
     ** update the bpItem to carry the last account guid used to pay this
     **  bill, so when we pay it next time, we can recall the last account
     **  used
+    **
+    ** \todo check for 'acctItem-> guid()' compared to 'bp.payFrom' to see if
+    **  this last payment is coming from a different account than specified
+    **  in bpItem, and flag the user so they know that a payment was made from
+    **  someplace other than expected.
     */
     bpItem.set_payFromGuid( acctItem-> guid() );
 

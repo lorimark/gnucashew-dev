@@ -260,6 +260,11 @@
   cursor: pointer;
 }
 
+.BillPay .ToolBar
+{
+  overflow: hidden;
+}
+
 .BillPay .SummaryTable
 {
 /*  width: 100%; */

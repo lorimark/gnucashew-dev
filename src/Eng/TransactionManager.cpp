@@ -91,7 +91,7 @@ newTransaction( const std::string & _accountGuid1, const std::string & _accountG
   m_splits.push_back( split1 );
   m_splits.push_back( split2 );
 
-} // endnewTransaction()-> void
+} // endnewTransaction( ... )-> void
 
 
 auto

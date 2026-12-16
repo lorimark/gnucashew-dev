@@ -1,5 +1,11 @@
 #line 2 "src/Gui/AccountRegister/Model.cpp"
 
+/*
+** LOADTIME will display (on the console) the time it
+**  takes to load the query
+*/
+//#define DO_LOADTIME
+
 #include <chrono>
 
 #include "../Glb/gcwglobal.h"
@@ -652,7 +658,9 @@ auto
 GCW::Gui::AccountRegister::Model::
 refreshFromDisk()-> void
 {
+#ifdef DO_LOADTIME
   const auto start = std::chrono::system_clock::now();
+#endif
 
   /*
   ** this gets recomputed below
@@ -802,6 +810,7 @@ refreshFromDisk()-> void
   */
   layoutChanged().emit();
 
+#ifdef DO_LOADTIME
   /*
   ** load time
   */
@@ -811,6 +820,7 @@ refreshFromDisk()-> void
     << "mS load time for"
     << " " << splitCount() << " items"
     << std::endl;
+#endif
 
 } // endrefreshFromDisk()-> void
 

@@ -66,7 +66,6 @@ class Item
     auto autoPay           () const-> std::string ;
     auto payNow            () const-> std::string ;
     auto last4             () const-> std::string ;
-    auto payFrom           () const-> std::string ;
     auto note              () const-> std::string ;
 
     /*!
@@ -115,7 +114,6 @@ class Item
     auto set_autoPay       ( const Wt::WString & _value )-> void ;
     auto set_payNow        ( const Wt::WString & _value )-> void ;
     auto set_last4         ( const Wt::WString & _value )-> void ;
-    auto set_payFrom       ( const Wt::WString & _value )-> void ;
     auto set_note          ( const Wt::WString & _value )-> void ;
     auto set_cb( int _index, const Wt::WString & _value )-> void ;
 

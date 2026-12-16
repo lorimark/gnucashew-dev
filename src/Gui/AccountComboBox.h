@@ -15,6 +15,8 @@ class AccountComboBox
     AccountComboBox();
 
     auto valueGuid()-> std::string ;
+
+    auto setValueGuid( const std::string & _value )-> void ;
 };
 
   } // endnamespace Gui {

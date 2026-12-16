@@ -180,7 +180,7 @@
     ${accountRegister}
   </message>
 
-  <message id="gcw_gui.billPay.paymentwidget.form.main">
+  <message id="gcw_gui.billPay.paymentWidget.form.main">
     <div class="billpayment">
       ${table}
       ${confirm}

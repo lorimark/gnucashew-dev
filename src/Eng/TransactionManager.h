@@ -105,10 +105,17 @@ class Manager
     /*!
     ** \brief New Transaction
     **
-    ** This will create a new Transaction for an account within the
+    ** This will create a new Transaction for an account n the
     **  system fully populated with at least two splits.
     */
-    auto newTransaction( const std::string & _accountGuid1, const std::string & _accountGuid2, const Wt::WDate & _date = Wt::WDate::currentDate(), GCW_NUMERIC _value = GCW_NUMERIC(0), const std::string & _description = "" )-> void ;
+    auto newTransaction
+    (
+      const std::string & _accountGuid1,
+      const std::string & _accountGuid2,
+      const Wt::WDate & _date = Wt::WDate::currentDate(),
+      GCW_NUMERIC _value = GCW_NUMERIC(0),
+      const std::string & _description = ""
+    )-> void ;
 
     /*!
     ** \brief Transaction Item

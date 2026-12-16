@@ -1,5 +1,4 @@
 
-
 #include "../../define.h"
 #include "BillPay.h"
 #include "Item.h"
@@ -27,7 +26,6 @@
 #define FN_AUTOPAY     "autoPay"
 #define FN_PAYNOW      "payNow"
 #define FN_LAST4       "last4"
-#define FN_PAYFROM     "payFrom"
 #define FN_NOTE        "note"
 #define FN_CB          "cb"
 
@@ -219,15 +217,6 @@ last4 () const-> std::string
 
 auto
 GCW::Gui::BillPay::Item::
-payFrom () const-> std::string
-{
-  return
-    m_varItem-> getVarString( FN_PAYFROM );
-
-} // endpayFrom () const-> std::string
-
-auto
-GCW::Gui::BillPay::Item::
 note () const-> std::string
 {
   return
@@ -277,7 +266,7 @@ set_payFromGuid ( const Wt::WString & _value )-> void
 {
   setVar( FN_PAYFROMGUID, _value );
 
-} // endset_accountGuid ( const Wt::WString & _value )-> void
+} // endset_payFromGuid ( const Wt::WString & _value )-> void
 
 auto
 GCW::Gui::BillPay::Item::
@@ -390,14 +379,6 @@ set_last4 ( const Wt::WString & _value )-> void
   setVar( FN_LAST4, _value );
 
 } // endset_last4 ( const Wt::WString & _value )-> void
-
-auto
-GCW::Gui::BillPay::Item::
-set_payFrom ( const Wt::WString & _value )-> void
-{
-  setVar( FN_PAYFROM, _value );
-
-} // endset_payFrom ( const Wt::WString & _value )-> void
 
 auto
 GCW::Gui::BillPay::Item::

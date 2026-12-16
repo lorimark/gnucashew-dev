@@ -12,7 +12,7 @@
 GCW::Gui::BillPay::ToolBar::
 ToolBar()
 {
-  addStyleClass( "ToolBar" );
+  addStyleClass( "BillPay ToolBar" );
 
   /*
   ** Always use a layout
