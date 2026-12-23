@@ -182,23 +182,39 @@ generateReport( Wt::WTable * _table, bool _showDetail ) -> void
       GCW::Dbo::Accounts::Item::Ptr acctItem;
       for( auto paymentSplit : splits.paymentSplits( payFromAcct, payFromDay ) )
       {
-        auto splitItem = GCW::Dbo:: Splits       ::byGuid( paymentSplit               );
-             acctItem  = GCW::Dbo:: Accounts     ::byGuid( splitItem-> account_guid() );
-        auto txItem    = GCW::Dbo:: Transactions ::byGuid( splitItem-> tx_guid()      );
+        /*
+        ** load up some stuff
+        */
+        auto splitItem  = GCW::Dbo:: Splits       ::byGuid(        paymentSplit               );
+             acctItem   = GCW::Dbo:: Accounts     ::byGuid(        splitItem-> account_guid() );
+        auto txItem     = GCW::Dbo:: Transactions ::byGuid(        splitItem-> tx_guid()      );
+        auto otherSplit = GCW::Dbo:: Splits       ::bySplitExcept( paymentSplit               );
+
+        /*
+        ** make a toolTip if we can
+        */
+        std::string toolTip;
+        if( otherSplit.size() > 0 )
+          toolTip = otherSplit[0]-> memo();
+
+        auto description = std::make_unique< Wt::WText >( txItem-> description() );
+        description-> setToolTip( toolTip );
 
         _table-> elementAt( row, 0 )-> addNew< Wt::WText >( splitItem   -> valueAsString( true ) );
-        _table-> elementAt( row, 1 )-> addNew< Wt::WText >( txItem      -> description()         );
+        _table-> elementAt( row, 1 )-> addWidget( std::move( description ) );
 
-        if( _showDetail )
+        /*
+        ** if we're showing detail do that now
+        */
+        if( otherSplit.size() > 0
+         && _showDetail
+          )
         {
-          auto otherSplit = GCW::Dbo::Splits::bySplitExcept( paymentSplit );
-          if( otherSplit.size() > 0 )
-          {
-            _table-> elementAt( row, 2 )-> addNew< Wt::WText >( otherSplit[0] -> memo() );
-          }
+          _table-> elementAt( row, 2 )-> addNew< Wt::WText >( otherSplit[0] -> memo() );
         }
 
-        _table-> elementAt( row, 1 )-> clicked().connect( [=](){ m_clicked.emit( txItem-> description() ); } );
+        _table-> elementAt( row, 1 )->       clicked().connect( [=](){ m_clicked.emit      ( txItem-> description() ); } );
+        _table-> elementAt( row, 1 )-> doubleClicked().connect( [=](){ m_doubleClicked.emit( toolTip                ); } );
         row++;
 
         subTotal += splitItem-> value( true );

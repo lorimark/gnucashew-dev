@@ -115,6 +115,11 @@ class MainWidget
     auto summaryClicked( const std::string & _txGuid )-> void ;
 
     /*!
+    ** Summary Double Clicked Handler
+    */
+    auto summaryDoubleClicked( const std::string & _txGuid )-> void ;
+
+    /*!
     ** Finder Input Handler
     */
     auto finderInput()-> void ;

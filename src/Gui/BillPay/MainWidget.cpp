@@ -29,7 +29,8 @@ buildContent()-> void
   m_hlw = setLayout( std::make_unique< Wt::WHBoxLayout >() );
 
   m_summaryView = m_hlw-> addWidget( std::make_unique< SummaryWidget >() );
-  m_summaryView-> clicked().connect( this, &MainWidget::summaryClicked );
+  m_summaryView-> clicked()      .connect( this, &MainWidget::summaryClicked       );
+  m_summaryView-> doubleClicked().connect( this, &MainWidget::summaryDoubleClicked );
   m_hlw-> setResizable( 0, true, Wt::WLength( 20, Wt::LengthUnit::Percentage ) );
 
   auto cw = m_hlw-> addWidget( std::make_unique< Wt::WContainerWidget >() );
@@ -178,6 +179,17 @@ summaryClicked( const std::string & _itemIdent )-> void
   m_pendingView  -> selectItem( _itemIdent );
   m_paidView     -> selectItem( _itemIdent );
   m_inactiveView -> selectItem( _itemIdent );
+
+} // endsummaryClicked( const std::string & _txGuid )-> void
+
+
+auto
+GCW::Gui::BillPay::MainWidget::
+summaryDoubleClicked( const std::string & _itemIdent )-> void
+{
+  summaryClicked( _itemIdent );
+
+  Wt::WMessageBox::show( "title", _itemIdent, Wt::StandardButton::Ok );
 
 } // endsummaryClicked( const std::string & _txGuid )-> void
 

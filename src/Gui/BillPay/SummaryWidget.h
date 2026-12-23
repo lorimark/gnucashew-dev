@@ -34,8 +34,13 @@ class SummaryWidget
     ** clicking on the pay-from account causes
     **  an ID to be emitted allowing the table-view
     **  to be positioned on the same item.
+    **
+    ** doubleClicking is essentially the same function
+    **  as clicking, just through a different path.
+    **
     */
-    auto clicked()-> Wt::Signal< std::string > & { return m_clicked; }
+    auto clicked()->       Wt::Signal< std::string > & { return m_clicked;       }
+    auto doubleClicked()-> Wt::Signal< std::string > & { return m_doubleClicked; }
 
   private:
 
@@ -142,6 +147,7 @@ class SummaryWidget
     Wt::WText               * m_title      = nullptr ;
     Wt::WTable              * m_table      = nullptr ;
     Wt::Signal< std::string > m_clicked              ;
+    Wt::Signal< std::string > m_doubleClicked        ;
 
 }; // endclass SummaryWidget
 
